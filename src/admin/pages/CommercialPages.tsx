@@ -103,7 +103,7 @@ export function AffiliateDeskPage() {
   useEffect(() => { void load() }, [])
   const review = rows.filter((row) => row.status === 'Review')
   const payable = rows.filter((row) => row.status === 'Approved')
-  const act = (id: number, run: () => Promise<unknown>) => void run().then(load).catch((err: unknown) => notify(err instanceof Error ? err.message : 'Couldn’t update that commission', 'error'))
+  const act = (_id: number, run: () => Promise<unknown>) => void run().then(load).catch((err: unknown) => notify(err instanceof Error ? err.message : 'Couldn’t update that commission', 'error'))
   return (
     <div className="flex flex-col gap-4">
       {error && <p className="text-[13px] text-[var(--sys-red)]">{error}</p>}
@@ -142,7 +142,7 @@ export function SalesNumbersPage() {
   const liveForecast = useSigned(revenueForecast, [] as ForecastRow[])
   const health = useSigned(accountHealth, [] as HealthRow[])
   const incentives = useSigned(calculatedIncentives, [] as IncentiveResult[])
-  const localFunnel = LEAD_STAGES.filter((stage) => stage !== 'Proposal').map((stage) => ({ stage, count: (data.records.leads ?? []).filter((lead) => lead.stage === stage && !lead.spam && !lead.archived).length }))
+  const localFunnel = LEAD_STAGES.map((stage) => ({ stage, count: (data.records.leads ?? []).filter((lead) => lead.stage === stage && !lead.spam && !lead.archived).length }))
   const funnel = liveFunnel.length ? liveFunnel : localFunnel
   const buckets = ['Pipeline', 'Best case', 'Commit', 'Won']
   const localForecast = buckets.map((bucket) => {
