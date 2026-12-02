@@ -1,0 +1,21 @@
+# The dashboard on one server, beside the API (host network: the API is at 127.0.0.1:3007). Used by deploy.sh.
+name: premium-dashboard
+
+services:
+  dashboard:
+    build:
+      context: .
+      args:
+        VITE_SITE_URL_PT: ${VITE_SITE_URL_PT:-}
+        VITE_SITE_URL_AC: ${VITE_SITE_URL_AC:-}
+        VITE_SITE_URL_PC: ${VITE_SITE_URL_PC:-}
+    image: premium-dashboard:latest
+    container_name: premium-dashboard
+    restart: unless-stopped
+    network_mode: host
+    environment:
+      PORT: ${PORT:-5173}
+      API_URL: ${API_URL:-http://127.0.0.1:3007}
+    logging:
+      driver: json-file
+      options: { max-size: 20m, max-file: '5' }

@@ -1,0 +1,528 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* Theme tokens — one Apple-style glass layout in two appearances.
+   Light = Apple light materials over soft ambient colour, dark = Apple dark glass. */
+:root {
+  --bg: #f2f2f7;
+  --page: #f2f2f7;
+  --shell: transparent;
+  --frame: transparent;
+  --surface: rgba(255, 255, 255, 0.72);
+  --surface-2: rgba(118, 118, 128, 0.1);
+  --fill: var(--surface);
+  --ink: #1d1d1f;
+  --muted: #6e6e73;
+  --line: rgba(0, 0, 0, 0.08);
+  --accent: #007aff;
+  --accent-soft: rgba(0, 122, 255, 0.12);
+  --accent-ink: #0066d6;
+  --up: #1f9d4c;
+  --down: #e5352b;
+  --card-shadow: 0 12px 32px -20px rgba(30, 30, 60, 0.25);
+  --card-radius: 22px;
+  --pill-active: #007aff;
+  --pill-active-shadow: none;
+  --map-land: rgba(0, 0, 0, 0.08);
+  --map-ocean: transparent;
+
+  /* brands */
+  --brand-pt: #ff2d55;
+  --brand-ac: #28b14c;
+  --brand-pc: #ef8a00;
+
+  /* chart palette */
+  --c1: #a54fd6;
+  --c2: #ff2d55;
+  --c3: #ef8a00;
+  --c4: #28b14c;
+  --c5: #007aff;
+  --c6: #aeaeb2;
+  --bar-from: #5aa9ff;
+  --bar-to: #007aff;
+  --line-color: #ef8a00;
+
+  /* glass materials */
+  --glass-bg: rgba(255, 255, 255, 0.62);
+  --glass-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 0 0 1px rgba(0, 0, 0, 0.05), 0 18px 40px -26px rgba(30, 30, 60, 0.35);
+  --glass-thick-bg: rgba(250, 250, 252, 0.78);
+  --glass-thick-edge: inset -1px 0 0 rgba(0, 0, 0, 0.06);
+  --glass-thin-bg: rgba(248, 248, 250, 0.7);
+  --scroll-edge: rgba(0, 0, 0, 0.06);
+  --ambient-opacity: 0.55;
+
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif;
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  /* Apple-style dark: system colors, glass materials over soft ambient light */
+  --bg: #000000;
+  --page: #000000;
+  --shell: transparent;
+  --frame: transparent;
+  --surface: rgba(28, 28, 32, 0.62);
+  --surface-2: rgba(255, 255, 255, 0.07);
+  --ink: #f5f5f7;
+  --muted: #a1a1a6;
+  --line: rgba(255, 255, 255, 0.09);
+  --accent: #0a84ff;
+  --accent-soft: rgba(10, 132, 255, 0.18);
+  --accent-ink: #64b5ff;
+  --up: #30d158;
+  --down: #ff453a;
+  --card-shadow: 0 20px 40px -24px rgba(0, 0, 0, 0.8);
+  --pill-active: #0a84ff;
+  --pill-active-shadow: none;
+  --map-land: rgba(255, 255, 255, 0.1);
+  --map-ocean: transparent;
+
+  --brand-pt: #ff375f;
+  --brand-ac: #30d158;
+  --brand-pc: #ff9f0a;
+
+  --c1: #bf5af2;
+  --c2: #ff375f;
+  --c3: #ff9f0a;
+  --c4: #30d158;
+  --c5: #0a84ff;
+  --c6: #636366;
+  --bar-from: #64b5ff;
+  --bar-to: #0a84ff;
+  --line-color: #ff9f0a;
+
+  --card-radius: 22px;
+  --fill: var(--surface);
+  --glass-bg: rgba(28, 28, 32, 0.55);
+  --glass-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), inset 0 0 0 1px rgba(255, 255, 255, 0.06), 0 24px 48px -28px rgba(0, 0, 0, 0.9);
+  --glass-thick-bg: rgba(18, 18, 20, 0.72);
+  --glass-thick-edge: inset -1px 0 0 rgba(255, 255, 255, 0.06);
+  --glass-thin-bg: rgba(30, 30, 34, 0.5);
+  --scroll-edge: rgba(0, 0, 0, 0.45);
+  --ambient-opacity: 1;
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-frame: var(--frame);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-ink: var(--accent-ink);
+  --color-up: var(--up);
+  --color-down: var(--down);
+  --font-sans: var(--font-sans);
+}
+
+/* Apple system colours + fill layers, light and dark appearances. */
+:root {
+  --sys-green: #28b14c;
+  --sys-orange: #ef8a00;
+  --sys-red: #e5352b;
+  --sys-blue: #007aff;
+  --sys-purple: #a54fd6;
+  --sys-gray: #8e8e93;
+  --sys-gray-2: #c7c7cc;
+  --sys-blue-ink: #0a6bd8;
+  --sys-teal: #30b0c7;
+  --sys-indigo: #5856d6;
+  --sys-pink: #ff2d55;
+  --sys-cyan: #32ade6;
+  --sys-mint: #00c7be;
+  --sys-brown: #a2845e;
+  --sys-yellow: #f5b800;
+  --sys-purple-ink: #8a3fc0;
+  --tint-1: rgba(0, 0, 0, 0.03);
+  --tint-2: rgba(0, 0, 0, 0.055);
+  --tint-3: rgba(0, 0, 0, 0.085);
+  --tint-line: rgba(0, 0, 0, 0.2);
+  --hair: rgba(0, 0, 0, 0.07);
+  --thumb: #ffffff;
+  --thumb-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 0 0 0.5px rgba(0, 0, 0, 0.06);
+  --raised: #ffffff;
+  --raised-shadow: 0 24px 48px -16px rgba(30, 30, 60, 0.3), 0 0 0 1px rgba(0, 0, 0, 0.06);
+  --scrim: rgba(0, 0, 0, 0.25);
+  --ring-bg: #ffffff;
+}
+[data-theme="dark"] {
+  --sys-green: #30d158;
+  --sys-orange: #ff9f0a;
+  --sys-red: #ff453a;
+  --sys-blue: #0a84ff;
+  --sys-purple: #bf5af2;
+  --sys-gray: #636366;
+  --sys-gray-2: #48484a;
+  --sys-blue-ink: #64b5ff;
+  --sys-teal: #40c8e0;
+  --sys-indigo: #5e5ce6;
+  --sys-pink: #ff375f;
+  --sys-cyan: #64d2ff;
+  --sys-mint: #63e6e2;
+  --sys-brown: #ac8e68;
+  --sys-yellow: #ffd60a;
+  --sys-purple-ink: #d69cff;
+  --tint-1: rgba(255, 255, 255, 0.045);
+  --tint-2: rgba(255, 255, 255, 0.07);
+  --tint-3: rgba(255, 255, 255, 0.1);
+  --tint-line: rgba(255, 255, 255, 0.25);
+  --hair: rgba(255, 255, 255, 0.06);
+  --thumb: rgba(255, 255, 255, 0.16);
+  --thumb-shadow: 0 1px 3px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  --raised: #2c2c30;
+  --raised-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  --scrim: rgba(0, 0, 0, 0.4);
+  --ring-bg: #1c1c20;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.4s ease;
+}
+
+.page-bg {
+  background: var(--page);
+}
+
+.card {
+  background: var(--surface);
+  border-radius: var(--card-radius);
+  box-shadow: var(--card-shadow);
+}
+
+.pill-active {
+  background: var(--pill-active);
+  color: #fff;
+  box-shadow: var(--pill-active-shadow);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+/* ── apple-design: response — feedback on press, instantly ── */
+button,
+[role="button"] {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation; /* no 300ms tap delay */
+}
+button:not(:disabled):active {
+  scale: 0.97;
+  transition: scale 100ms ease-out;
+}
+
+/* ── typography: size-specific tracking, optical sizing ── */
+body {
+  line-height: 1.5;
+  font-optical-sizing: auto;
+}
+.display {
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+}
+.caption {
+  letter-spacing: 0.01em;
+}
+/* ── glass materials (both appearances, values from the theme tokens) ── */
+.glass,
+.card {
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: blur(30px) saturate(180%);
+  backdrop-filter: blur(30px) saturate(180%);
+  box-shadow: var(--glass-shadow);
+}
+/* Heavier material for structural regions (sidebar) */
+.glass-thick {
+  background: var(--glass-thick-bg);
+  -webkit-backdrop-filter: blur(40px) saturate(160%);
+  backdrop-filter: blur(40px) saturate(160%);
+  box-shadow: var(--glass-thick-edge);
+}
+/* Lighter material for floating chrome (toolbar) */
+.glass-thin {
+  background: var(--glass-thin-bg);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: blur(24px) saturate(180%);
+}
+/* Scroll edge effect instead of a hard divider under the toolbar */
+.scroll-edge::after {
+  content: "";
+  position: absolute;
+  inset: 100% 0 auto;
+  height: 24px;
+  pointer-events: none;
+  background: linear-gradient(to bottom, var(--scroll-edge), transparent);
+}
+
+/* ── accessibility: reduced transparency / more contrast / reduced motion ── */
+@media (prefers-reduced-transparency: reduce) {
+  .glass,
+  .glass-thick,
+  .glass-thin,
+  .card {
+    background: var(--raised);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+@media (prefers-contrast: more) {
+  .glass,
+  .glass-thick,
+  .glass-thin,
+  .card {
+    background: var(--raised);
+    box-shadow: inset 0 0 0 1px var(--tint-line);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  button:not(:disabled):active {
+    scale: none;
+    opacity: 0.7;
+  }
+}
+
+/* ── hover lift: small cards rise toward the pointer (not gesture-driven, so CSS is fine) ── */
+.hover-lift {
+  transition:
+    translate 220ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 220ms ease-out;
+}
+@media (hover: hover) {
+  .hover-lift:hover {
+    translate: 0 -3px;
+  }
+  html:not([data-theme="dark"]) .hover-lift:hover {
+    box-shadow: var(--glass-shadow), 0 14px 28px -14px rgba(30, 30, 60, 0.25);
+  }
+  /* dark: the glass edge catches more light instead of lifting a shadow */
+  [data-theme="dark"] .hover-lift:hover {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.14),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.14),
+      0 24px 48px -28px rgba(0, 0, 0, 0.9);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hover-lift:hover {
+    translate: none;
+  }
+}
+
+/* ── Light "Lumen" skin — inspired by Fathom (rh.design): warm off-white, hairline
+   white cards, one navy feature card, orange used only for emphasis. Scoped to the
+   light layout so other layouts keep their own tokens. ── */
+.skin-lumen {
+  --bg: #f4f4f0;
+  --page: #f4f4f0;
+  --frame: transparent;
+  --surface: #ffffff;
+  --surface-2: #f4f4f0;
+  --fill: #efefea;
+  --ink: #18181b;
+  --muted: #74746e;
+  --line: #e8e8e3;
+  --accent: #f07c2a;
+  --accent-soft: #fdeee0;
+  --accent-ink: #c55a12;
+  --up: #1f9d63;
+  --down: #d93636;
+  --card-shadow: 0 0 0 1px #e8e8e3, 0 1px 2px rgba(24, 24, 27, 0.03);
+  --card-radius: 16px;
+  --pill-active: #18181b;
+  --pill-active-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+  --map-land: #e7e7e1;
+
+  --brand-pt: #f07c2a;
+  --brand-ac: #26336b;
+  --brand-pc: #f2bf3a;
+
+  --c1: #26336b;
+  --c2: #f07c2a;
+  --c3: #f2bf3a;
+  --c4: #2f9e6b;
+  --c5: #4a63d8;
+  --c6: #c9c9c2;
+  --bar-from: #f6a35f;
+  --bar-to: #f07c2a;
+  --line-color: #26336b;
+
+  --navy: #0f1a3c;
+  background: var(--bg);
+  color: var(--ink);
+}
+/* Apple light-mode system colours and fills for the glass components inside Lumen */
+.skin-lumen {
+  --sys-green: #28b14c;
+  --sys-orange: #ef8a00;
+  --sys-red: #e5352b;
+  --sys-blue: #007aff;
+  --sys-purple: #a54fd6;
+  --sys-gray: #8e8e93;
+  --sys-gray-2: #c7c7cc;
+  --sys-blue-ink: #0a6bd8;
+  --sys-purple-ink: #8a3fc0;
+  --tint-1: rgba(24, 24, 27, 0.03);
+  --tint-2: rgba(24, 24, 27, 0.055);
+  --tint-3: rgba(24, 24, 27, 0.08);
+  --tint-line: rgba(24, 24, 27, 0.2);
+  --hair: rgba(24, 24, 27, 0.07);
+  --thumb: #ffffff;
+  --thumb-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 0 0 0.5px rgba(0, 0, 0, 0.06);
+  --raised: #ffffff;
+  --raised-shadow: 0 24px 48px -16px rgba(24, 24, 27, 0.28), 0 0 0 1px #e8e8e3;
+  --scrim: rgba(244, 244, 240, 0.6);
+  --ring-bg: #ffffff;
+}
+/* Glass widgets become Lumen's white hairline cards */
+.skin-lumen .glass {
+  background: var(--surface);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: var(--card-shadow);
+}
+html:has(.skin-lumen) body {
+  background: #f4f4f0;
+}
+/* Lumen cards have no coloured accent bar beside the title */
+.skin-lumen .card-accent {
+  display: none;
+}
+/* Fine dot grid used on the navy feature card */
+.dot-grid {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.13) 1px, transparent 1.2px);
+  background-size: 14px 14px;
+}
+
+/* ── Premium Transfers admin skin. Scoped to .pt so the Chauffeur Group dashboards
+   keep their own look. Larger, calmer surfaces; layered shadow in light, a lit
+   edge in dark; inset-grouped tables. ── */
+.pt {
+  --pt-lift: 0 1px 2px rgba(16, 24, 40, 0.04), 0 16px 40px -24px rgba(16, 24, 40, 0.22);
+  --pt-edge: inset 0 0 0 1px rgba(0, 0, 0, 0.045);
+  --pt-row-hover: rgba(0, 0, 0, 0.028);
+  --pt-field: rgba(118, 118, 128, 0.08);
+  --pt-field-focus: #ffffff;
+  --glass-bg: rgba(255, 255, 255, 0.7);
+}
+[data-theme="dark"] .pt {
+  --pt-lift: 0 30px 60px -36px rgba(0, 0, 0, 0.95);
+  --pt-edge: inset 0 1px 0 rgba(255, 255, 255, 0.07), inset 0 0 0 1px rgba(255, 255, 255, 0.055);
+  --pt-row-hover: rgba(255, 255, 255, 0.035);
+  --pt-field: rgba(255, 255, 255, 0.06);
+  --pt-field-focus: rgba(255, 255, 255, 0.09);
+  --glass-bg: rgba(26, 26, 30, 0.6);
+}
+.pt main .glass {
+  border-radius: 24px;
+  box-shadow: var(--pt-edge), var(--pt-lift);
+}
+.pt main .glass > header h3 {
+  font-size: 16px;
+  letter-spacing: -0.015em;
+}
+/* page title: tight tracking at display size */
+.pt-title {
+  font-size: clamp(2rem, 3.4vw, 2.75rem);
+  line-height: 1.04;
+  letter-spacing: -0.032em;
+  font-weight: 700;
+}
+/* app-icon tile with a soft top light, like System Settings */
+.pt-icon {
+  display: grid;
+  place-items: center;
+  color: #fff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), inset 0 -1px 0 rgba(0, 0, 0, 0.12), 0 4px 10px -4px var(--tile, transparent);
+}
+@media (prefers-reduced-transparency: reduce) {
+  .pt main .glass {
+    background: var(--raised);
+  }
+}
+
+/* Live map: Apple Maps-style layers and floating chrome */
+.pt-map {
+  --map-land: #f2f0eb;
+  --map-street: rgba(255, 255, 255, 0.85);
+  --map-park: #cfe7c2;
+  --map-water: #a6d2f6;
+  --map-road: #ffffff;
+  --map-road-casing: #dedad1;
+  --map-motorway: #fbd57e;
+  --map-motorway-casing: #e5b552;
+  --map-label: #6e6d72;
+  --map-halo: #f2f0eb;
+  --map-pin-ring: #ffffff;
+  background: var(--map-land);
+}
+[data-theme="dark"] .pt-map {
+  --map-land: #1c1d21;
+  --map-street: rgba(255, 255, 255, 0.035);
+  --map-park: #1d2e24;
+  --map-water: #1b3552;
+  --map-road: #3a3b42;
+  --map-road-casing: #26272c;
+  --map-motorway: #6b5631;
+  --map-motorway-casing: #3e3424;
+  --map-label: #9b9ba2;
+  --map-halo: #1c1d21;
+  --map-pin-ring: #2c2c30;
+}
+.map-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  fill: var(--map-label);
+  stroke: var(--map-halo);
+  stroke-width: 3px;
+  paint-order: stroke;
+  stroke-linejoin: round;
+}
+.map-float {
+  background: color-mix(in srgb, var(--raised) 74%, transparent);
+  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  box-shadow: inset 0 0 0 0.5px var(--hair), inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 10px 30px -12px rgba(0, 0, 0, 0.35);
+}
+.map-pin { transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.map-pin:focus-visible > circle:nth-of-type(2) { stroke: var(--sys-blue); stroke-width: 3px; }
+.map-pin-label { opacity: 0; transition: opacity 0.2s ease; }
+.map-pin:hover .map-pin-label, .map-pin-label.is-on { opacity: 1; }
+.map-pulse { transform-box: fill-box; transform-origin: center; animation: map-pulse 2.2s ease-out infinite; }
+@keyframes map-pulse { from { transform: scale(0.9); opacity: 0.45; } to { transform: scale(2.4); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .map-pulse { animation: none; opacity: 0.18; } .map-pin { transition: none; } }
+@media (prefers-reduced-transparency: reduce) { .map-float { background: var(--raised); backdrop-filter: none; } }
+
+/* Inset grouped rows: hairlines start where the text does */
+.pt-group > .pt-row + .pt-row::before,
+.pt-group > * + .pt-row::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 16px;
+  right: 0;
+  height: 1px;
+  background: var(--hair);
+}
+.pt-group > .pt-row-icon + .pt-row-icon::before,
+.pt-group > * + .pt-row-icon::before { left: 58px; }
+.pt-group > .pt-row:first-child::before { display: none; }
